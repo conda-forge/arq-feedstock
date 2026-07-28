@@ -1,21 +1,20 @@
 schema_version: 1
 
 context:
-  name: arq
   version: "0.28.0"
 
 package:
-  name: ${{ name|lower }}
+  name: arq
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/arq-${{ version }}.tar.gz
+  url: https://pypi.org/packages/source/a/arq/arq-${{ version }}.tar.gz
   sha256: a458188aefc2d7ee17d136f80d8fa8df1d6eba4ceebdead87e9f172d027dc311
 
 build:
   number: 0
   noarch: python
-  script: ${{ PYTHON }} -m pip install . -vv
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   python:
     entry_points:
       - arq = arq.cli:cli
@@ -45,7 +44,9 @@ about:
   summary: Job queues in python with asyncio and redis
   license: MIT
   license_file: LICENSE
-  homepage: https://github.com/samuelcolvin/arq
+  homepage: https://github.com/python-arq/arq
+  repository: https://github.com/python-arq/arq
+  documentation: https://arq-docs.helpmanual.io
 
 extra:
   recipe-maintainers:
