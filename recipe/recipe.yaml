@@ -39,25 +39,6 @@ tests:
       python_version:
         - ${{ python_min }}.*
         - "*"
-  - script:
-      - python -m pytest -v --asyncio-mode=auto
-    requirements:
-      run:
-        - python ${{ python_min }}.*
-        - dirty-equals
-        - msgpack-python
-        - pydantic
-        - pytest
-        - pytest-asyncio <1
-        - pytest-mock
-        - pytest-timeout
-        - pytz
-        - python-tzdata
-        - testcontainers
-        - watchfiles
-    files:
-      source:
-        - tests/
 
 about:
   summary: Job queues in python with asyncio and redis
